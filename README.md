@@ -1,16 +1,93 @@
-# React + Vite
+# Task Management Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A full-stack Task Management Application built using React, Node.js, Express.js, and SQLite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- User Registration and Login
+- Secure Authentication using JWT
+- Create New Tasks
+- Edit and Update Tasks
+- Delete Tasks
+- Search Tasks
+- Filter Tasks by Status
+- Dashboard for Task Management
+- SQLite Database for Data Storage
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Frontend**
+- React.js
+- Vite
+- CSS
 
-## Expanding the Oxlint configuration
+**Backend**
+- Node.js
+- Express.js
+- SQLite
+- JWT Authentication
+- bcrypt Password Hashing
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Project Structure
+
+```text
+task-management-fullstack/
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   └── .env.example
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/srisaran2812-coder/task-management-fullstack.git
+cd task-management-fullstack
+```
+
+### 2. Setup Backend
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file using `.env.example` and configure the required environment variables.
+
+Start the backend:
+
+```bash
+npm start
+```
+
+### 3. Setup Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed in the terminal.
+
+## Security
+
+- Passwords are hashed using bcrypt.
+- Authentication is handled using JWT.
+- Environment variables are stored separately.
+
+## Author
+
+Sri saran

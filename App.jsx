@@ -1,7 +1,9 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 
 function App() {
+  const [isRegister, setIsRegister] = useState(false);
+
   return (
     <div className="container mt-5">
       <div className="row justify-content-center">
@@ -13,10 +15,23 @@ function App() {
             </h2>
 
             <h4 className="text-center mb-3">
-              Login
+              {isRegister ? 'Create Account' : 'Login'}
             </h4>
 
-            <form>
+            <form onSubmit={(e) => e.preventDefault()}>
+
+              {isRegister && (
+                <div className="mb-3">
+                  <label className="form-label">Full Name</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter your name"
+                    required
+                  />
+                </div>
+              )}
+
               <div className="mb-3">
                 <label className="form-label">
                   Email Address
@@ -25,30 +40,42 @@ function App() {
                   type="email"
                   className="form-control"
                   placeholder="Enter your email"
+                  required
                 />
               </div>
 
               <div className="mb-3">
-                <label className="form-label">
-                  Password
-                </label>
+                <label className="form-label">Password</label>
                 <input
                   type="password"
                   className="form-control"
                   placeholder="Enter your password"
+                  required
                 />
               </div>
 
               <button
-                type="button"
+                type="submit"
                 className="btn btn-primary w-100"
               >
-                Login
+                {isRegister ? 'Register' : 'Login'}
               </button>
             </form>
 
             <p className="text-center mt-3">
-              Don't have an account? Register
+              {isRegister
+                ? 'Already have an account?'
+                : "Don't have an account?"}
+
+              {' '}
+
+              <button
+                type="button"
+                className="btn btn-link p-0"
+                onClick={() => setIsRegister(!isRegister)}
+              >
+                {isRegister ? 'Login' : 'Register'}
+              </button>
             </p>
 
           </div>
@@ -59,3 +86,4 @@ function App() {
 }
 
 export default App;
+

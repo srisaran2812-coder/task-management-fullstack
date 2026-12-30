@@ -1,32 +1,36 @@
 # Task Management Application
 
-A full-stack Task Management Application built using React, Node.js, Express.js, and SQLite.
+A full-stack Task Management Web Application developed using React.js, Node.js, Express.js, and SQLite. This application allows users to securely manage their daily tasks with authentication and complete task management functionality.
 
 ## Features
 
 - User Registration and Login
-- Secure Authentication using JWT
+- JWT-based Authentication and Authorization
+- Secure Password Hashing using bcrypt
 - Create New Tasks
+- View All Tasks
 - Edit and Update Tasks
 - Delete Tasks
 - Search Tasks
 - Filter Tasks by Status
-- Dashboard for Task Management
+- Task Management Dashboard
 - SQLite Database for Data Storage
+- Responsive User Interface
 
-## Tech Stack
+## Technology Stack
 
-**Frontend**
+### Frontend
 - React.js
 - Vite
 - CSS
+- Bootstrap
 
-**Backend**
+### Backend
 - Node.js
 - Express.js
 - SQLite
-- JWT Authentication
-- bcrypt Password Hashing
+- JSON Web Token (JWT)
+- bcryptjs
 
 ## Project Structure
 
@@ -55,14 +59,14 @@ git clone https://github.com/srisaran2812-coder/task-management-fullstack.git
 cd task-management-fullstack
 ```
 
-### 2. Setup Backend
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file using `.env.example` and configure the required environment variables.
+Create a `.env` file using `.env.example` and configure the required environment variables, including a strong JWT secret.
 
 Start the backend:
 
@@ -70,7 +74,13 @@ Start the backend:
 npm start
 ```
 
-### 3. Setup Frontend
+Backend runs on:
+
+```text
+http://localhost:5000
+```
+
+### 3. Frontend Setup
 
 Open another terminal:
 
@@ -80,14 +90,26 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed in the terminal.
+Open the local URL displayed in the terminal, usually:
+
+```text
+http://localhost:5173
+```
 
 ## Security
 
-- Passwords are hashed using bcrypt.
-- Authentication is handled using JWT.
-- Environment variables are stored separately.
+- Passwords are hashed using bcryptjs.
+- JWT is used for authentication.
+- Protected API routes require authentication.
+- Sensitive environment variables are stored separately.
+- Environment files and database files should not be uploaded to GitHub.
+
+## Future Improvements
+
+- Real-time task updates using WebSockets.
+- Task due-date reminders.
+- Improved mobile experience.
 
 ## Author
 
-Sri saran
+Sri Saran
